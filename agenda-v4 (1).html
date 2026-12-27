@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agenda Virtual — Victtoria Unhas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fbf8f4;
+      --surface: #f5f0ea;
+      --card: #ffffff;
+      --rose-card: #f6ece9;
+      --terracotta: #b2776c;
+      --terracotta-dark: #996056;
+      --terracotta-tint: #efe0dc;
+      --ink: #2b2623;
+      --muted: #6c645e;
+      --line: #e7dfd5;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      padding-bottom: 60px;
+    }
+
+    header {
+      background: rgba(251, 248, 244, 0.96);
+      border-bottom: 1px solid var(--line);
+      padding: 18px 24px;
+    }
+    .header-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-family: var(--serif);
+      font-size: 28px;
+      font-weight: 500;
+    }
+    .brand em { font-style: italic; color: var(--terracotta); }
+
+    .btn {
+      background: var(--terracotta);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 20px;
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--terracotta-dark); }
+
+    .container {
+      max-width: 1040px;
+      margin: 36px auto 0;
+      padding: 0 24px;
+    }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .kicker {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 4px;
+    }
+    h1 {
+      font-family: var(--serif);
+      font-size: 38px;
+      font-weight: 500;
+      line-height: 1.1;
+    }
+
+    .filters {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    input[type="text"] {
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #fff;
+      font-family: var(--sans);
+      font-size: 13.5px;
+      min-width: 220px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+    .stat-card span {
+      font-size: 12px;
+      color: var(--muted);
+      display: block;
+      margin-bottom: 4px;
+    }
+    .stat-card strong {
+      font-family: var(--serif);
+      font-size: 28px;
+      color: var(--terracotta);
+    }
+
+    .list {
+      display: grid;
+      gap: 14px;
+    }
+    .item {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .item-left {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .date-badge {
+      background: var(--rose-card);
+      border: 1px solid #e4cfc9;
+      border-radius: 12px;
+      padding: 12px 16px;
+      text-align: center;
+      min-width: 112px;
+      max-width: 165px;
+      flex-shrink: 0;
+    }
+    .date-badge .d {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--terracotta);
+      display: block;
+    }
+    .date-badge .h {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .info h3 {
+      font-family: var(--serif);
+      font-size: 23px;
+      font-weight: 600;
+      line-height: 1.15;
+    }
+    .info p {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .tag {
+      display: inline-block;
+      margin-top: 6px;
+      background: var(--terracotta-tint);
+      color: var(--terracotta-dark);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .item-right {
+      text-align: right;
+    }
+    .price {
+      font-family: var(--serif);
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--terracotta);
+      display: block;
+    }
+    .empty {
+      background: var(--card);
+      border: 1px dashed var(--line);
+      border-radius: 16px;
+      padding: 40px 24px;
+      text-align: center;
+      color: var(--muted);
+    }
+    .btn-cancel {
+      margin-top: 10px;
+      background: transparent;
+      color: var(--terracotta-dark);
+      border: 1px solid #d9b8b0;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-cancel:hover {
+      background: var(--rose-card);
+      border-color: var(--terracotta);
+    }
+    .item.cancelado {
+      opacity: 0.65;
+      background: #faf7f5;
+    }
+    .tag-cancelado {
+      display: inline-block;
+      margin-top: 6px;
+      margin-left: 6px;
+      background: #f2dede;
+      color: #8f3b3b;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .check-cancelados {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .tabs {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 4px;
+      gap: 4px;
+      margin-bottom: 20px;
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: 13.5px;
+      font-weight: 500;
+      padding: 8px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+    .tab-btn.active {
+      background: var(--terracotta);
+      color: #fff;
+    }
+    .actions-row {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .btn-concluir {
+      background: var(--terracotta);
+      color: #fff;
+      border: 1px solid var(--terracotta);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-concluir:hover {
+      background: var(--terracotta-dark);
+      border-color: var(--terracotta-dark);
+    }
+    .btn-cancel {
+      margin-top: 0;
+      background: transparent;
+      color: var(--terracotta-dark);
+      border: 1px solid #d9b8b0;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tag-concluido {
+      display: inline-block;
+      margin-top: 6px;
+      margin-left: 6px;
+      background: #e3f0e5;
+      color: #2f6b3a;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .item.concluido {
+      background: #fcfdfb;
+      border-color: #d6e4d8;
+    }
+
+    @media (max-width: 680px) {
+      .stats { grid-template-columns: 1fr; }
+      .item-right { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">Victtoria <em>Unhas</em> — Agenda</div>
+      <button class="btn" onclick="carregarAgenda()">↻ Atualizar Agenda</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="top-bar">
+      <div>
+        <div class="kicker">Controle de Horários</div>
+        <h1>Agenda Virtual</h1>
+      </div>
+      <div class="filters">
+        <input type="text" id="busca" placeholder="Buscar por nome ou data..." oninput="renderizar()" />
+        <label class="check-cancelados">
+          <input type="checkbox" id="mostrar-cancelados" onchange="renderizar()" />
+          Mostrar cancelados
+        </label>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab-btn active" id="tab-agenda" onclick="mudarAba('agenda')">Agenda Ativa</button>
+      <button type="button" class="tab-btn" id="tab-historico" onclick="mudarAba('historico')">Histórico de Atendimentos</button>
+    </div>
+
+    <div class="stats">
+      <div class="stat-card">
+        <span>Total de Agendamentos</span>
+        <strong id="stat-total">0</strong>
+      </div>
+      <div class="stat-card">
+        <span>Atendimentos a Domicílio</span>
+        <strong id="stat-domicilio">0</strong>
+      </div>
+      <div class="stat-card">
+        <span>Faturamento Estimado</span>
+        <strong id="stat-valor">R$ 0,00</strong>
+      </div>
+    </div>
+
+    <div id="lista" class="list">
+      <div class="empty">Carregando agendamentos...</div>
+    </div>
+  </main>
+
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwGMMp9GTRAlt0oeQXIYATMH-KAPKHzKciquFl_ZHMxeiFkc7HfiTD2nmaKyk616TW61Q/exec";
+    let todosAgendamentos = [];
+    let abaAtual = "agenda";
+    const CANCELADOS_LOCAL_KEY = "victtoria_cancelados_v1";
+    const CONCLUIDOS_LOCAL_KEY = "victtoria_concluidos_v1";
+
+    function lerListaLocal(chave) {
+      try {
+        return JSON.parse(localStorage.getItem(chave) || "[]");
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function salvarListaLocal(storageKey, valor) {
+      const atuais = lerListaLocal(storageKey);
+      if (!atuais.includes(valor)) {
+        atuais.push(valor);
+        localStorage.setItem(storageKey, JSON.stringify(atuais));
+      }
+    }
+
+    function mudarAba(aba) {
+      abaAtual = aba;
+      document.getElementById("tab-agenda").classList.toggle("active", aba === "agenda");
+      document.getElementById("tab-historico").classList.toggle("active", aba === "historico");
+      renderizar();
+    }
+
+    function chaveAgendamento(item, idx) {
+      return item.id || `${item.nome || ""}|${item.data || ""}|${item.horario || ""}|${idx}`;
+    }
+
+    function extrairNumero(texto) {
+      if (!texto) return 0;
+      const limpo = String(texto).replace(/[^\d,]/g, "").replace(",", ".");
+      return parseFloat(limpo) || 0;
+    }
+
+    function formatarData(valor) {
+      if (!valor) return "--/--";
+      const str = String(valor).trim();
+      if (/^\d{2}\/\d{2}(\/\d{4})?$/.test(str)) return str;
+      const d = new Date(str);
+      if (!isNaN(d.getTime())) {
+        return d.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit", year: "numeric" });
+      }
+      return str;
+    }
+
+    function formatarHorario(valor) {
+      if (!valor) return "--:--";
+      const str = String(valor).trim();
+      if (/^\d{1,2}:\d{2}$/.test(str)) return str;
+      const d = new Date(str);
+      if (!isNaN(d.getTime())) {
+        return d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+      }
+      return str;
+    }
+
+    async function carregarAgenda() {
+      const listaEl = document.getElementById("lista");
+      if (!SCRIPT_URL || SCRIPT_URL === "COLE_SUA_URL_AQUI") {
+        listaEl.innerHTML = `<div class="empty">Cole o URL do Google Apps Script na variável <strong>SCRIPT_URL</strong> dentro do código.</div>`;
+        return;
+      }
+
+      listaEl.innerHTML = `<div class="empty">Atualizando...</div>`;
+      try {
+        const res = await fetch(SCRIPT_URL);
+        todosAgendamentos = await res.json();
+        renderizar();
+      } catch (err) {
+        listaEl.innerHTML = `<div class="empty">Não foi possível carregar os agendamentos. Verifique o URL do Apps Script.</div>`;
+      }
+    }
+
+    function renderizar() {
+      const termo = document.getElementById("busca").value.toLowerCase().trim();
+      const filtrados = todosAgendamentos.filter(item =>
+        (item.nome || "").toLowerCase().includes(termo) ||
+        (item.data || "").toLowerCase().includes(termo) ||
+        (item.servico || "").toLowerCase().includes(termo)
+      );
+
+      const canceladosLocais = lerListaLocal(CANCELADOS_LOCAL_KEY);
+      const concluidosLocais = lerListaLocal(CONCLUIDOS_LOCAL_KEY);
+      const mostrarCancelados = document.getElementById("mostrar-cancelados")?.checked;
+
+      const enriquecidos = filtrados.map((item, idx) => {
+        const chave = chaveAgendamento(item, idx);
+        const statusStr = String(item.status || "").toLowerCase();
+        const cancelado = statusStr === "cancelado" || canceladosLocais.includes(chave);
+        const concluido = !cancelado && (statusStr === "concluído" || statusStr === "concluido" || concluidosLocais.includes(chave));
+        return { item, idx, chave, cancelado, concluido };
+      });
+
+      const ativos = enriquecidos.filter(x => !x.cancelado && !x.concluido);
+      const historico = enriquecidos.filter(x => x.concluido || (mostrarCancelados && x.cancelado));
+      const baseStats = abaAtual === "historico" ? enriquecidos.filter(x => x.concluido) : ativos;
+
+      document.getElementById("stat-total").textContent = baseStats.length;
+      const qtdDomicilio = baseStats.filter(x => String(x.item.domicilio || "").toLowerCase().startsWith("sim")).length;
+      document.getElementById("stat-domicilio").textContent = qtdDomicilio;
+      const soma = baseStats.reduce((acc, x) => acc + extrairNumero(x.item.total), 0);
+      document.getElementById("stat-valor").textContent = soma.toLocaleString("pt-BR", {
+        style: "currency",
+        currency: "BRL"
+      });
+
+      const visiveis = abaAtual === "historico"
+        ? historico
+        : (mostrarCancelados ? enriquecidos.filter(x => !x.concluido) : ativos);
+
+      const listaEl = document.getElementById("lista");
+      if (visiveis.length === 0) {
+        listaEl.innerHTML = abaAtual === "historico"
+          ? `<div class="empty">Nenhum atendimento concluído no histórico ainda.</div>`
+          : `<div class="empty">Nenhum agendamento encontrado.</div>`;
+        return;
+      }
+
+      listaEl.innerHTML = visiveis.slice().reverse().map(({ item, chave, cancelado, concluido }) => {
+        const domTexto = String(item.domicilio || "");
+        const ehDomicilio = domTexto.toLowerCase().startsWith("sim");
+        const partesDom = domTexto.split(" - ");
+        const enderecoExtra = item.endereco || (partesDom.length > 1 ? partesDom.slice(1).join(" - ") : "");
+        const chaveEncoded = encodeURIComponent(chave);
+
+        return `
+        <div class="item ${cancelado ? "cancelado" : ""} ${concluido ? "concluido" : ""}">
+          <div class="item-left">
+            <div class="date-badge">
+              <span class="d">${formatarData(item.data)}</span>
+              <span class="h">${formatarHorario(item.horario)}</span>
+            </div>
+            <div class="info">
+              <h3>${item.nome || "Cliente"}</h3>
+              <p>${item.servico || ""}${item.telefone ? " • " + item.telefone : ""}</p>
+              ${ehDomicilio ? `<span class="tag">Atendimento a domicílio</span>` : ""}
+              ${concluido ? `<span class="tag-concluido">Concluído</span>` : ""}
+              ${cancelado ? `<span class="tag-cancelado">Cancelado</span>` : ""}
+              ${enderecoExtra ? `<p style="margin-top:6px;">📍 ${enderecoExtra}</p>` : ""}
+            </div>
+          </div>
+          <div class="item-right">
+            <span class="price">${item.total || ""}</span>
+            ${(!cancelado && !concluido) ? `
+              <div class="actions-row">
+                <button type="button" class="btn-concluir" onclick="concluirAtendimento('${chaveEncoded}')">Concluir</button>
+                <button type="button" class="btn-cancel" onclick="cancelarAgendamento('${chaveEncoded}')">Cancelar</button>
+              </div>
+            ` : ""}
+          </div>
+        </div>
+      `;
+      }).join("");
+    }
+
+    async function concluirAtendimento(chaveEncoded) {
+      const chave = decodeURIComponent(chaveEncoded);
+      salvarListaLocal(CONCLUIDOS_LOCAL_KEY, chave);
+
+      const partes = chave.split("|");
+      const payload = {
+        action: "complete",
+        nome: partes[0] || "",
+        data: partes[1] || "",
+        horario: partes[2] || "",
+        status: "Concluído"
+      };
+
+      if (SCRIPT_URL && SCRIPT_URL !== "COLE_SUA_URL_AQUI") {
+        try {
+          await fetch(SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+        } catch (err) {
+          console.error("Erro ao sincronizar conclusão:", err);
+        }
+      }
+
+      renderizar();
+    }
+
+    async function cancelarAgendamento(chaveEncoded) {
+      const chave = decodeURIComponent(chaveEncoded);
+      const confirmar = confirm("Tem certeza que deseja cancelar este agendamento?");
+      if (!confirmar) return;
+
+      salvarListaLocal(CANCELADOS_LOCAL_KEY, chave);
+
+      const partes = chave.split("|");
+      const payload = {
+        action: "cancel",
+        nome: partes[0] || "",
+        data: partes[1] || "",
+        horario: partes[2] || "",
+        status: "Cancelado"
+      };
+
+      if (SCRIPT_URL && SCRIPT_URL !== "COLE_SUA_URL_AQUI") {
+        try {
+          await fetch(SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+        } catch (err) {
+          console.error("Erro ao sincronizar cancelamento:", err);
+        }
+      }
+
+      renderizar();
+    }
+
+    carregarAgenda();
+  </script>
+</body>
+</html>
